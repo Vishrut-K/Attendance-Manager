@@ -1,0 +1,126 @@
+﻿@import "tailwindcss";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ensure full-height root for layout */
+html, body, #root {
+  height: 100%;
+}
+
+/* -------------------------
+   Theme CSS variables
+   Toggle html class: 'dark' or 'company'
+   ------------------------- */
+:root{
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --muted: #64748b;
+  --accent: #2563eb;
+  --accent-strong: #1e40af;
+  --danger: #ef4444;
+  --success: #10b981;
+  --glass: rgba(255,255,255,0.65);
+  --text: #0f172a;
+}
+
+html.company {
+  --bg: linear-gradient(135deg,#f3f7ff 0%, #fbfcff 60%);
+  --card: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(255,255,255,0.92));
+  --muted: #475569;
+  --accent: #2563eb;
+  --accent-strong: #1e3ea8;
+  --danger: #ef4444;
+  --success: #16a34a;
+  --text: #061330;
+}
+
+html.dark {
+  --bg: linear-gradient(180deg,#07102a,#071028);
+  --card: #071127;
+  --muted: #94a3b8;
+  --accent: #60a5fa;
+  --accent-strong: #2563eb;
+  --danger: #f87171;
+  --success: #34d399;
+  --text: #e6eef8;
+}
+
+/* apply body fondo and default text color */
+body {
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Card styles used across app */
+.card {
+  background: var(--card);
+  border: 1px solid rgba(15,23,42,0.04);
+  border-radius: 1rem;
+  padding: 1rem;
+  box-shadow: 0 6px 18px rgba(15,23,42,0.06);
+}
+
+/* buttons */
+.btn {
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+/* small pill */
+.pill {
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  font-size: .75rem;
+}
+
+/* toast container */
+.toast-container {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  z-index: 9999;
+}
+
+/* toast */
+.toast {
+  min-width: 220px;
+  max-width: 380px;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.6rem;
+  background: rgba(255,255,255,0.95);
+  box-shadow: 0 8px 30px rgba(2,6,23,0.12);
+  display:flex;
+  gap:0.6rem;
+  align-items:center;
+  border: 1px solid rgba(0,0,0,0.04);
+}
+
+/* toast dark variant */
+html.dark .toast {
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.04);
+  box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+}
+
+/* success / error / info colors */
+.toast-success { border-left: 4px solid var(--success); }
+.toast-error { border-left: 4px solid var(--danger); }
+.toast-info { border-left: 4px solid var(--accent); }
+
+.toast strong { font-weight: 700; }
+.toast small { color: var(--muted); font-size: .8rem; }
+
+/* accessibility focus */
+button:focus { outline: 3px solid rgba(37,99,235,0.15); outline-offset: 2px; }
